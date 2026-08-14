@@ -1,19 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NexaDesk Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef4ff 0%, #dfeaff 100%);
+            color: #1b2430;
+        }
+        .shell {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 24px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px 24px;
+            box-shadow: 0 10px 25px rgba(28, 67, 120, 0.08);
+            margin-bottom: 28px;
+        }
+        .welcome {
+            font-size: 28px;
+            margin: 0;
+        }
+        .role {
+            background: #eaf2ff;
+            color: #2459c6;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #fff;
+            padding: 22px 20px;
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(35, 75, 150, 0.08);
+        }
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #1a2a40;
+        }
+        .card a, .card button {
+            width: 100%;
+            display: block;
+            text-align: center;
+            margin-top: 12px;
+            background: #2d6df6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            padding: 12px 14px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .card a.secondary {
+            background: #edf3ff;
+            color: #1c3c78;
+        }
+        .logout {
+            margin-top: 20px;
+        }
+        .logout button {
+            background: #102a43;
+        }
+    </style>
 </head>
 <body>
+    <div class="shell">
+        <div class="topbar">
+            <div>
+                <h1 class="welcome">Dashboard</h1>
+                <p>Du bist erfolgreich eingeloggt.</p>
+            </div>
+            <div class="role">{{ request.user.role }}</div>
+        </div>
 
+        <div class="grid">
+            <div class="card">
+                <h3>Tickets</h3>
+                <a href="/tickets/create/">Ticket erstellen</a>
+                <a href="/tickets/my-tickets/" class="secondary">Meine Tickets</a>
+            </div>
 
-     <h1>Dashboard</h1>
-    <p>Du bist erfolgreich eingeloggt.</p>
-    <form action="/logout/" method="POST">
-    {% csrf_token %}
-    <button type="submit">Logout</button>
-</form>
-    
+            {% if request.user.role == "Techniker" or request.user.role == "Admin" %}
+                <div class="card">
+                    <h3>Techniker</h3>
+                    <a href="/tickets/techniker/">Techniker-Bereich</a>
+                    <a href="/assets/create/" class="secondary">Gerät anlegen</a>
+                </div>
+
+                <div class="card">
+                    <h3>Assets</h3>
+                    <a href="{% url 'asset_list' %}">Geräteverwaltung</a>
+                    <a href="{% url 'create_asset' %}" class="secondary">Neues Gerät anlegen</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="card logout">
+            <form action="/logout/" method="POST">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

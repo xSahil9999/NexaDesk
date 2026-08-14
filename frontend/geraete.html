@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geräteübersicht</title>
+</head>
+<body>
+
+    <h1>Alle Geräte</h1>
+
+    <a href="{% url 'create_asset' %}">
+        Neues Gerät anlegen
+    </a>
+
+    <hr>
+
+    {% for asset in assets %}
+
+        <h2>{{ asset.name }}</h2>
+
+        <p>Typ: {{ asset.get_device_type_display }}</p>
+        <p>Inventarnummer: {{ asset.inventory_number }}</p>
+        <p>Status: {{ asset.get_status_display }}</p>
+
+        {% if asset.assigned_to %}
+            <p>Zugewiesen an: {{ asset.assigned_to.username }}</p>
+        {% else %}
+            <p>Zugewiesen an: Niemand</p>
+        {% endif %}
+
+        <a href="{% url 'edit_asset' asset.id %}">
+            Gerät bearbeiten
+        </a>
+
+        <hr>
+
+    {% empty %}
+
+        <p>Noch keine Geräte vorhanden.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}">
+        Zurück zum Dashboard
+    </a>
+
+</body>
+</html>

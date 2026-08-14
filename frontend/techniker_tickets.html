@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techniker Tickets</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7ff;
+            margin: 0;
+            padding: 32px;
+            color: #1c2430;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(24, 84, 165, 0.08);
+        }
+        .meta {
+            color: #53627a;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+        .badge {
+            display: inline-block;
+            background: #e8f0ff;
+            color: #1a57c7;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            margin-right: 10px;
+            text-decoration: none;
+            color: #fff;
+            background: #2b6eea;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        a.secondary {
+            background: #e9eefc;
+            color: #1d2c4d;
+        }
+        .empty {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Alle Tickets</h1>
+            <a class="secondary" href="/dashboard/">Zurück zum Dashboard</a>
+        </div>
+
+        {% for ticket in tickets %}
+            <div class="card">
+                <h2>{{ ticket.title }}</h2>
+                <div class="badge">{{ ticket.get_priority_display }}</div>
+                <p class="meta">Status: {{ ticket.get_status_display }}</p>
+                <p class="meta">Beschreibung: {{ ticket.description }}</p>
+                <p class="meta">Erstellt von: {{ ticket.created_by.username }}</p>
+
+                {% if ticket.assigned_to %}
+                    <p class="meta">Bearbeitet von: {{ ticket.assigned_to.username }}</p>
+                {% else %}
+                    <p class="meta">Noch keinem Techniker zugewiesen.</p>
+                {% endif %}
+
+                <a href="{% url 'change_status' ticket.id %}">Status ändern</a>
+
+                {% if not ticket.assigned_to %}
+                    <a href="{% url 'assign_ticket' ticket.id %}">Ticket übernehmen</a>
+                {% endif %}
+            </div>
+        {% empty %}
+            <div class="empty">
+                <p>Keine Tickets vorhanden.</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine Tickets</title>
+</head>
+<body>
+
+    <h1>Meine Tickets</h1>
+
+    {% for ticket in tickets %}
+
+        <h2>{{ ticket.title }}</h2>
+
+        <p>
+            Beschreibung:
+            {{ ticket.description }}
+        </p>
+
+        <p>
+            Priorität:
+            {{ ticket.priority }}
+        </p>
+
+        <p>
+            Status:
+            {{ ticket.status }}
+        </p>
+
+        <p>
+            Erstellt am:
+            {{ ticket.created_at }}
+        </p>
+
+        <a href="{% url 'edit_ticket' ticket.id %}">
+            Ticket bearbeiten
+        </a>
+
+        <hr>
+
+    {% empty %}
+
+        <p>Du hast noch keine Tickets erstellt.</p>
+
+    {% endfor %}
+
+    <a href="/dashboard/">Zurück zum Dashboard</a>
+
+</body>
+</html>
