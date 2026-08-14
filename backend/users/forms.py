@@ -10,15 +10,6 @@ from .models import User
 # die fertige Registrierungslogik, z. B. Passwort und Passwort-Bestätigung.
 class RegisterForm(UserCreationForm):
 
-    # Meta enthält Einstellungen für dieses Formular.
-    # UserCreationForm.Meta bedeutet:
-    # Wir übernehmen zusätzlich die vorhandenen Django-Einstellungen.
     class Meta(UserCreationForm.Meta):
-
-        # Verbindet das Formular mit unserem eigenen User-Modell.
-        # Dadurch weiß Django, welchen Benutzer es beim Registrieren erstellen soll.
         model = User
-
-        # Diese Felder sollen bei der Registrierung zusätzlich angezeigt werden.
-        # Die Passwortfelder kommen schon automatisch von UserCreationForm.
-        fields = ("username", "email")
+        fields = ("username", "email", "role")
