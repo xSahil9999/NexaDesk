@@ -21,28 +21,45 @@ NexaDesk ist ein Django-basiertes IT-Service- und Asset-Management-System für U
 - backend/ - Django-Projekt und Apps
 - frontend/ - HTML-Templates
 
-## Lokale Ausführung
-1. In das Backend-Verzeichnis wechseln
-   ```bash
-   cd backend
-   ```
-2. Virtuelle Umgebung aktivieren (falls vorhanden)
-3. Abhängigkeiten installieren
-   ```bash
-   pip install django
-   ```
-4. Datenbank migrieren
-   ```bash
-   python manage.py migrate
-   ```
-5. Entwicklungsserver starten
-   ```bash
-   python manage.py runserver
-   ```
-6. Browser öffnen:
-   ```text
-   http://127.0.0.1:8000/
-   ```
+## Lokal starten
+
+Du brauchst Git und Python 3 mit pip. Getestet mit Python 3.13 und Django 5.2.7.
+
+```sh
+git clone https://github.com/xSahil9999/NexaDesk.git
+cd NexaDesk/backend
+```
+
+Erstelle im Backend-Verzeichnis eine virtuelle Umgebung und aktiviere sie.
+
+**Windows (PowerShell)**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**Linux und macOS**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Installiere Django, prüfe die Konfiguration und richte die lokale SQLite-Datenbank ein.
+
+```sh
+python -m pip install "Django>=5.2,<5.3"
+python manage.py check
+python manage.py migrate
+python manage.py runserver
+```
+
+Öffne die [Registrierung](http://127.0.0.1:8000/register/) oder die
+[Anmeldung](http://127.0.0.1:8000/login/). Für die Startadresse `/` ist
+keine Ansicht eingerichtet.
+
+Mit `Strg+C` beendest du den Entwicklungsserver.
 
 ## Projektidee
 NexaDesk hilft Unternehmen dabei, IT-Probleme und Geräte zentral zu verwalten. Mitarbeiter melden Tickets, Techniker bearbeiten sie und die Firma sieht auf einen Blick, welchem Mitarbeiter welches Gerät zugeordnet ist.
